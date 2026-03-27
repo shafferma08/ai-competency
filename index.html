@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Path to AI Competency — Pinellas Technical College</title>
+  <meta name="description" content="Student-facing guide to AI competency levels, credentials, ethical expectations, and performance alignment at Pinellas Technical College, 2026–2027.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0c173c;
+      --green: #278406;
+      --green-light: #e8f5e3;
+      --gold: #ffd145;
+      --gold-light: #fff8e1;
+      --white: #ffffff;
+      --gray-50: #f8f9fa;
+      --gray-100: #f1f3f5;
+      --gray-200: #e9ecef;
+      --gray-400: #ced4da;
+      --gray-600: #868e96;
+      --gray-800: #343a40;
+      --radius: 10px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--gray-800);
+      background: var(--gray-50);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a2a5e 100%);
+      color: var(--white);
+      padding: 28px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 0 0 var(--radius) var(--radius);
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: 200px;
+      height: 200px;
+      background: var(--gold);
+      opacity: 0.08;
+      border-radius: 50%;
+    }
+    header h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    header h1 span {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .header-badge {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 6px 16px;
+      border-radius: 20px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    /* ── MAIN CONTENT ── */
+    main { padding: 24px 0; }
+
+    /* ── PATHWAY LEVELS ── */
+    .pathway {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 0 16px;
+    }
+
+    .level-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1.5px solid var(--gray-200);
+      position: relative;
+      transition: box-shadow 0.2s;
+    }
+    .level-card:hover {
+      box-shadow: 0 4px 20px rgba(12,23,60,0.08);
+    }
+
+    .level-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .level-1 .level-tag { background: var(--green-light); color: var(--green); }
+    .level-2 .level-tag { background: #e3ecfa; color: #2b5ea7; }
+    .level-3 .level-tag { background: var(--gold-light); color: #9a7b00; }
+
+    .level-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .outcome {
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--gray-600);
+      margin-bottom: 12px;
+      padding-left: 10px;
+      border-left: 2px solid var(--gold);
+    }
+
+    .cred-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gray-600);
+      margin-bottom: 6px;
+    }
+
+    .cred-list {
+      list-style: none;
+      font-size: 0.75rem;
+    }
+    .cred-list li {
+      padding: 4px 0;
+      padding-left: 14px;
+      position: relative;
+    }
+    .cred-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: 700;
+    }
+    .cred-list li strong { color: var(--navy); }
+
+    .evidence {
+      margin-top: 12px;
+      font-size: 0.72rem;
+      background: var(--gray-50);
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: var(--gray-600);
+    }
+    .evidence strong { color: var(--navy); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* ── ARROW CONNECTORS (between cards) ── */
+    .pathway-arrow {
+      display: none; /* Only shown conceptually via the level progression */
+    }
+
+    /* ── BOTTOM SECTIONS GRID ── */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 0 16px;
+      margin-bottom: 20px;
+    }
+
+    .detail-section {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1.5px solid var(--gray-200);
+    }
+
+    .detail-section h2 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .detail-section h2 .icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    .icon-ethics { background: #fce4ec; }
+    .icon-tools { background: #e3ecfa; }
+    .icon-timeline { background: var(--green-light); }
+    .icon-faculty { background: var(--gold-light); }
+    .icon-industry { background: #f3e5f5; }
+
+    .ethics-list {
+      list-style: none;
+      font-size: 0.75rem;
+    }
+    .ethics-list li {
+      padding: 5px 0;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .ethics-list li .bullet {
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .ethics-list li strong { color: var(--navy); }
+
+    .tools-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tool-chip {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: var(--gray-100);
+      color: var(--navy);
+      border: 1px solid var(--gray-200);
+    }
+    .tool-chip.primary {
+      background: #e3ecfa;
+      border-color: #b8d4f0;
+      color: #1a4a8a;
+    }
+    .tool-note {
+      font-size: 0.7rem;
+      color: var(--gray-600);
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    .timeline {
+      font-size: 0.75rem;
+    }
+    .timeline-item {
+      display: flex;
+      gap: 12px;
+      padding: 6px 0;
+      align-items: flex-start;
+    }
+    .timeline-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+    .dot-1 { background: var(--green); }
+    .dot-2 { background: #2b5ea7; }
+    .dot-3 { background: var(--gold); border: 1.5px solid #d4a800; }
+
+    .timeline-item strong { color: var(--navy); }
+
+    /* faculty & industry */
+    .mini-list {
+      list-style: none;
+      font-size: 0.75rem;
+    }
+    .mini-list li {
+      padding: 4px 0;
+      padding-left: 14px;
+      position: relative;
+    }
+    .mini-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.7rem;
+    }
+
+    /* ── INDUSTRY + PROGRAMS ── */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .program-chip {
+      font-size: 0.68rem;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      text-align: center;
+    }
+    .program-chip strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.72rem;
+      margin-bottom: 2px;
+    }
+    .program-chip span {
+      color: var(--gray-600);
+      font-size: 0.62rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 14px 16px;
+      font-size: 0.7rem;
+      color: var(--gray-600);
+      border-top: 1px solid var(--gray-200);
+      margin: 0 16px;
+    }
+    footer strong { color: var(--navy); }
+
+    /* ── PRINT STYLES ── */
+    @media print {
+      body { background: white; font-size: 11px; }
+      .page { max-width: 100%; }
+      header { border-radius: 0; }
+      .level-card:hover { box-shadow: none; }
+
+      @page {
+        size: landscape;
+        margin: 0.4in;
+      }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .pathway { grid-template-columns: 1fr; }
+      .details-grid { grid-template-columns: 1fr; }
+      .programs-grid { grid-template-columns: 1fr; }
+      header { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- HEADER -->
+    <header>
+      <h1>
+        <span>Pinellas Technical College — AI Committee</span>
+        Your Path to AI Competency
+      </h1>
+      <div class="header-badge">2026 – 2027</div>
+    </header>
+
+    <main>
+
+      <!-- ── 3 LEVELS ── -->
+      <section class="pathway">
+
+        <!-- LEVEL 1 -->
+        <div class="level-card level-1">
+          <div class="level-tag">Level 1</div>
+          <h3>Digital Foundations / AI On-Ramp</h3>
+          <p class="outcome">"I can operate professionally in a digital workplace and use AI tools safely and effectively for basic tasks."</p>
+          <div class="cred-label">Credential Options</div>
+          <ul class="cred-list">
+            <li><strong>FL Ready to Work</strong> — Digital Skills</li>
+            <li><strong>CompTIA AI Essentials</strong> — Prompting basics, responsible use</li>
+          </ul>
+          <div class="evidence">
+            <strong>Evidence: </strong>Digital professionalism + safe AI habits (communication, documents, verification, data safety)
+          </div>
+        </div>
+
+        <!-- LEVEL 2 -->
+        <div class="level-card level-2">
+          <div class="level-tag">Level 2</div>
+          <h3>Practical AI Use</h3>
+          <p class="outcome">"I can apply AI to real tasks, choose tools appropriately, and build simple workflows responsibly."</p>
+          <div class="cred-label">Credential Options</div>
+          <ul class="cred-list">
+            <li><strong>CompTIA AI Prompting Essentials</strong> — Output evaluation, workflow automation</li>
+            <li><strong>Knowledge Pillars AIBIP</strong> — AI Business Implementation Practitioner</li>
+          </ul>
+          <div class="evidence">
+            <strong>Evidence: </strong>Workflow implementation brief (use case → tool → steps → verification → ethics check)
+          </div>
+        </div>
+
+        <!-- LEVEL 3 -->
+        <div class="level-card level-3">
+          <div class="level-tag">Level 3</div>
+          <h3>AI Leadership Readiness</h3>
+          <p class="outcome">"I can help organizations make smart decisions about AI adoption and drive measurable improvements."</p>
+          <div class="cred-label">Credential Options</div>
+          <ul class="cred-list">
+            <li><strong>Knowledge Pillars AIIAS</strong> — AI Industry Acceleration Specialist</li>
+          </ul>
+          <div class="evidence">
+            <strong>Evidence: </strong>AI adoption proposal (problem → opportunity → approach → risks/ethics → measurable impact)
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── BOTTOM DETAIL SECTIONS ── -->
+      <div class="details-grid">
+
+        <!-- ETHICAL EXPECTATIONS -->
+        <div class="detail-section">
+          <h2><span class="icon icon-ethics">⚖️</span> Ethical Expectations</h2>
+          <ul class="ethics-list">
+            <li><span class="bullet">●</span><span><strong>Transparency</strong> — Disclose when and how AI was used</span></li>
+            <li><span class="bullet">●</span><span><strong>Ownership</strong> — You are responsible for accuracy and final quality</span></li>
+            <li><span class="bullet">●</span><span><strong>Verification</strong> — Check outputs for correctness, bias, and appropriateness</span></li>
+            <li><span class="bullet">●</span><span><strong>Privacy</strong> — Never enter sensitive or confidential data into AI tools</span></li>
+            <li><span class="bullet">●</span><span><strong>Integrity</strong> — AI cannot replace required learning — you must still demonstrate the skill</span></li>
+          </ul>
+        </div>
+
+        <!-- APPROVED TOOLS -->
+        <div class="detail-section">
+          <h2><span class="icon icon-tools">🛠️</span> Approved AI Tools</h2>
+          <div class="tools-grid">
+            <span class="tool-chip primary">Microsoft Copilot ★</span>
+            <span class="tool-chip">ChatGPT (Free Tier)</span>
+            <span class="tool-chip">Google Gemini</span>
+            <span class="tool-chip">Adobe Firefly</span>
+          </div>
+          <p class="tool-note">★ Microsoft Copilot is available through your PTC Microsoft 365 account. Other tools may be used with instructor approval. Always follow ethical expectations above.</p>
+        </div>
+
+        <!-- IMPLEMENTATION TIMELINE -->
+        <div class="detail-section">
+          <h2><span class="icon icon-timeline">📅</span> Implementation Timeline</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-dot dot-1"></span>
+              <span><strong>Fall 2026</strong> — Level 1 integrated across all programs</span>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot dot-2"></span>
+              <span><strong>Spring 2027</strong> — Level 2 piloted in select programs</span>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot dot-3"></span>
+              <span><strong>2027–28</strong> — Level 3 available in advanced programs; full rollout of Levels 1 & 2</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FACULTY PD TRACK -->
+        <div class="detail-section">
+          <h2><span class="icon icon-faculty">🎓</span> Faculty PD Track</h2>
+          <ul class="mini-list">
+            <li>Instructors complete AI competency alongside students</li>
+            <li>Summer 2026 — Faculty AI orientation & tool training</li>
+            <li>Fall 2026 — Classroom integration coaching</li>
+            <li>Ongoing — PD sessions aligned to each student level</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- ── INDUSTRY + PROGRAM EXAMPLES ── -->
+      <div class="details-grid" style="grid-template-columns: 1fr;">
+
+        <div class="detail-section">
+          <h2><span class="icon icon-industry">🏢</span> Industry Advisory Input — Program-Specific AI Applications</h2>
+          <p style="font-size: 0.75rem; color: var(--gray-600); margin-bottom: 10px;">
+            Employers are asking for AI-literate graduates. Here's how AI integrates across PTC programs:
+          </p>
+          <div class="programs-grid">
+            <div class="program-chip">
+              <strong>Medical Admin</strong>
+              <span>AI-assisted scheduling, medical coding, documentation drafts</span>
+            </div>
+            <div class="program-chip">
+              <strong>HVAC / Electrical</strong>
+              <span>AI diagnostics, energy modeling, predictive maintenance</span>
+            </div>
+            <div class="program-chip">
+              <strong>Automotive</strong>
+              <span>Diagnostic AI tools, parts lookup, repair documentation</span>
+            </div>
+            <div class="program-chip">
+              <strong>Cosmetology</strong>
+              <span>AI scheduling, social media content, client consultation tools</span>
+            </div>
+            <div class="program-chip">
+              <strong>Welding / CNC</strong>
+              <span>CAD/CAM optimization, weld quality AI inspection, job estimating</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <strong>AI Committee — Pinellas Technical College</strong> &nbsp;|&nbsp; Student-Facing Focus 2026–2027 &nbsp;|&nbsp; Draft for Committee Review
+    </footer>
+
+  </div>
+</body>
+</html>
